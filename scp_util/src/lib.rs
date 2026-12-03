@@ -10,8 +10,8 @@
 //! [`Signature`](thruput_xdr::types::Signature) unions. Only their Ed25519
 //! arms are supported: signing with another scheme panics, and verifying a
 //! key or signature of another scheme fails like any bad signature.
-//! Signatures are Ed25519ph (the message pre-hashed with SHA-512) over the
-//! XDR encoding of the signed value.
+//! Signatures are plain Ed25519 (RFC 8032, no pre-hash) over the XDR encoding
+//! of the signed value, verified under the ZIP-215 rules.
 
 pub mod xdr;
 pub use xdr::*;

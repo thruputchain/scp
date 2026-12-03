@@ -27,7 +27,11 @@ crate-type = ["rlib"]
 [dependencies]
 thruput-scp = { workspace = true }
 thruput-xdr = { workspace = true }
-ed25519-dalek = { version = "3.0.0", features = ["digest"] }
+# Plain Ed25519 (RFC 8032) verified under ZIP-215, the crate and rules hogd
+# uses; chuckd verifies with the same rules (ed25519consensus).
+ed25519-zebra = { version = "5.0.1", default-features = false, features = ["std"] }
+# The error type verify_bytes returns.
+ed25519 = { version = "3", default-features = false }
 thiserror = "2.0"
 sha2 = "0.10"
 base64 = "0.22"

@@ -30,7 +30,7 @@ thruput-xdr = { workspace = true }
 scp_util = { workspace = true }
 serde_json = "1.0"
 tracing = "0.1"
-sha2 = "0.10"
+sha2 = "0.11"
 thiserror = "2.0"
 xdr-common = { workspace = true }
 

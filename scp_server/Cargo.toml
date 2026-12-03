@@ -55,4 +55,4 @@ thruput-rpc-driver = { workspace = true }
 tikv-jemallocator = { version = "0.7", features = ["profiling", "unprefixed_malloc_on_supported_platforms"], optional = true }
 tikv-jemalloc-sys = { version = "0.7", features = ["profiling"], optional = true }
 backtrace = { version = "0.3", optional = true }
-object = { version = "0.37", default-features = false, features = ["read_core", "elf", "std"], optional = true }
+object = { version = "0.40", default-features = false, features = ["read_core", "elf", "std"], optional = true }

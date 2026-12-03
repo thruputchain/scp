@@ -34,7 +34,7 @@ allow = [
     "Unicode-3.0",
     # dual-licensed Unlicense OR MIT (memchr)
     "Unlicense",
-    # foldhash, miniz_oxide
+    # miniz_oxide
     "Zlib",
 ]
 # NOTE: r-efi is "MIT OR Apache-2.0 OR LGPL-2.1-or-later". The permissive OR is

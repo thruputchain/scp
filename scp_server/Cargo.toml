@@ -37,7 +37,7 @@ scp_util = { workspace = true }
 scp_kernel = { workspace = true }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-sha2 = "0.10"
+sha2 = "0.11"
 tokio = { version = "1.47.1", features = ["full"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
@@ -55,4 +55,4 @@ thruput-rpc-driver = { workspace = true }
 tikv-jemallocator = { version = "0.7", features = ["profiling", "unprefixed_malloc_on_supported_platforms"], optional = true }
 tikv-jemalloc-sys = { version = "0.7", features = ["profiling"], optional = true }
 backtrace = { version = "0.3", optional = true }
-object = { version = "0.37", default-features = false, features = ["read_core", "elf", "std"], optional = true }
+object = { version = "0.40", default-features = false, features = ["read_core", "elf", "std"], optional = true }

@@ -73,7 +73,7 @@ kernel verifies envelope signatures: an envelope passed to
 `scp_control_received_envelope` or `scp_control_set_state_from_envelope` is
 processed as a genuine statement by `statement.node_id`, so forwarding an
 unverified one lets its sender speak for any node in the quorum set. Verify
-the Ed25519ph signature over the XDR of `statement` against `node_id` first
+the Ed25519 signature over the XDR of `statement` against `node_id` first
 (`scp_util::verify_envelope` does exactly this in Rust) and drop envelopes
 that fail.
 
@@ -148,9 +148,9 @@ stellar-core nodes:
   `PublicKey` union and envelope signatures its `Signature` union, each with
   Ed25519 and ML-DSA-65 arms, where stellar-core has its own `PublicKey` and
   an opaque 64-byte signature.
-- Signatures are Ed25519ph (the statement's XDR pre-hashed with SHA-512) over
-  the `SCPStatement` alone. stellar-core signs the XDR of the network ID, an
-  envelope type tag and the statement with plain Ed25519.
+- Signatures are Ed25519 over the XDR of the `SCPStatement` alone, verified
+  under the ZIP-215 rules. stellar-core signs the XDR of the network ID, an
+  envelope type tag and the statement.
 - Only Ed25519 keys sign and verify; an envelope with an ML-DSA-65 key or
   signature fails verification.
 - Quorum set normalization and the hashing of value lists differ, as

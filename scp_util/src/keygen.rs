@@ -1,4 +1,4 @@
-use ed25519_dalek::SigningKey;
+use ed25519_zebra::SigningKey;
 use sha2::{Digest, Sha256};
 
 /// Derives an Ed25519 secret key deterministically from `seed`: the key's
@@ -15,13 +15,13 @@ pub fn generate_secret_key(seed: &[u8]) -> thruput_xdr::types::SecretKey {
     hasher.update(seed);
     let hash = hasher.finalize();
 
-    let secret_bytes: &[u8; 32] = &hash[..32].try_into().unwrap();
-    let signing_key = SigningKey::from_bytes(secret_bytes);
+    let secret_bytes: [u8; 32] = hash[..32].try_into().unwrap();
+    let signing_key = SigningKey::from(secret_bytes);
 
     let mut secret_key_bytes = [0u8; 64];
     secret_key_bytes[..32].copy_from_slice(&signing_key.to_bytes());
     secret_key_bytes[32..]
-        .copy_from_slice(&signing_key.verifying_key().to_bytes());
+        .copy_from_slice(&<[u8; 32]>::from(signing_key.verification_key()));
 
     thruput_xdr::types::SecretKey::Ed25519 {
         ed25519: thruput_xdr::types::Ed25519SecretKey::from(secret_key_bytes),
@@ -33,9 +33,10 @@ pub fn derive_public_key(
 ) -> thruput_xdr::types::PublicKey {
     match secret_key {
         thruput_xdr::types::SecretKey::Ed25519 { ed25519 } => {
-            let secret_bytes: &[u8; 32] = &ed25519[..32].try_into().unwrap();
-            let signing_key = SigningKey::from_bytes(secret_bytes);
-            let public_bytes = signing_key.verifying_key().to_bytes();
+            let secret_bytes: [u8; 32] = ed25519[..32].try_into().unwrap();
+            let public_bytes = <[u8; 32]>::from(
+                SigningKey::from(secret_bytes).verification_key(),
+            );
 
             thruput_xdr::types::PublicKey::Ed25519 {
                 ed25519: thruput_xdr::types::Ed25519PublicKey::from(

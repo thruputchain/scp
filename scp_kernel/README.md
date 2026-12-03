@@ -7,7 +7,7 @@ This crate implements a state machine for the SCP protocol.
 The protocol logic follows stellar-core's SCP implementation and the test
 suite is a port of stellar-core's, but envelopes are not interchangeable with
 stellar-core's: node IDs and signatures are Thruput's `PublicKey` and
-`Signature` unions, and signatures are Ed25519ph over the statement's XDR
+`Signature` unions, and signatures are Ed25519 over the statement's XDR
 alone. Two parts of the logic also differ deliberately:
 
 - __Quorum set normalization__ The function used here guarantees: _if two

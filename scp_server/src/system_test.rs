@@ -235,7 +235,6 @@ use crate::system::*;
 #[tokio::test]
 async fn five() {
     instrument_test();
-    // console_subscriber::init();
     // tracing_subscriber::fmt()
     //     .with_span_events(tracing_subscriber::fmt::format::FmtSpan::NONE)
     //     .fmt_fields(tracing_subscriber::fmt::format::DefaultFields::new())

@@ -27,7 +27,7 @@ crate-type = ["rlib"]
 [dependencies]
 thruput-scp = { workspace = true }
 thruput-xdr = { workspace = true }
-ed25519-dalek = { version = "3.0.0-pre.0", features = ["digest"] }
+ed25519-dalek = { version = "3.0.0", features = ["digest"] }
 thiserror = "2.0"
 sha2 = "0.10"
 base64 = "0.22"

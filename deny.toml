@@ -28,13 +28,13 @@ allow = [
     "BSD-1-Clause",
     # zerocopy
     "BSD-2-Clause",
-    # curve25519-dalek, ed25519-dalek, matchit, subtle
+    # curve25519-dalek, encoding_rs, subtle
     "BSD-3-Clause",
     # unicode-ident is (MIT OR Apache-2.0) AND Unicode-3.0
     "Unicode-3.0",
-    # dual-licensed Unlicense OR MIT (byteorder, memchr)
+    # dual-licensed Unlicense OR MIT (memchr)
     "Unlicense",
-    # miniz_oxide
+    # foldhash, miniz_oxide
     "Zlib",
 ]
 # NOTE: r-efi is "MIT OR Apache-2.0 OR LGPL-2.1-or-later". The permissive OR is

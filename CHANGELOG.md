@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+Version 3.0.0: the signature scheme changes on the wire.
+
+### All crates
+
+#### Changed
+- **Breaking:** Ed25519 signatures are plain Ed25519 (RFC 8032) over the XDR
+  encoding of the signed value, no longer Ed25519ph (the message pre-hashed
+  with SHA-512). Each side rejects the other's signatures, so `scpd` 2.x and
+  3.x cannot share a network: upgrade every `scpd` together with the
+  `chuckd` release that makes the same switch.
+
 ### scp_server
 
 #### Removed
@@ -19,11 +30,20 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 ### scp_util
 
 #### Changed
-- Requires `ed25519-dalek` 3.0.0 rather than any 3.0.0 pre-release. The
-  `3.0.0-pre.N` releases pin an exact `curve25519-dalek` 5.0.0 pre-release,
-  each affected by RUSTSEC-2026-0620 (AVX-512 backend scalar multiplication
-  bug); 3.0.0 accepts `curve25519-dalek` 5.1.0, which fixes it. The AVX-512
-  backend is opt-in and this workspace never enables it.
+- Signs and verifies with `ed25519-zebra` in place of `ed25519-dalek`, the
+  crate `hogd` uses. `sign_bytes` and `sign_xdr` produce plain Ed25519
+  signatures. `verify_bytes`, `verify_xdr` and `verify_envelope` apply the
+  ZIP-215 rules: the cofactored verification equation, with non-canonical
+  point encodings accepted. `chuckd` verifies under the same rules
+  (`ed25519consensus`), so every node accepts exactly the same signatures;
+  Go's `crypto/ed25519`, for one, rejects signatures that ZIP-215 accepts.
+  The error type the verify functions return, `ed25519::Error`, is
+  unchanged.
+- `ed25519-zebra` 5.0.1 requires `curve25519-dalek` 5.1, which fixes
+  RUSTSEC-2026-0620 (AVX-512 backend scalar multiplication bug). Every
+  `ed25519-dalek` 3.0.0 pre-release, which 2.0.0 allowed, pins an affected
+  `curve25519-dalek` 5.0.0 pre-release. The AVX-512 backend is opt-in and
+  this workspace never enabled it.
 
 ## [2.0.0] - 2026-10-30
 

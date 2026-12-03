@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com),
 and this project adheres to [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### scp_server
+
+#### Removed
+- The `console-subscriber` dependency. Nothing called it, and it pulled in
+  `humantime`, which RUSTSEC-2026-0542 marks unmaintained.
+  `tracing-subscriber`'s `env-filter` feature, which `scpd` needs for
+  `RUST_LOG` and `OTEL_SPAN_FILTER` and which `console-subscriber` had been
+  enabling, is now requested explicitly.
+
+### scp_util
+
+#### Changed
+- Requires `ed25519-dalek` 3.0.0 rather than any 3.0.0 pre-release. The
+  `3.0.0-pre.N` releases pin an exact `curve25519-dalek` 5.0.0 pre-release,
+  each affected by RUSTSEC-2026-0620 (AVX-512 backend scalar multiplication
+  bug); 3.0.0 accepts `curve25519-dalek` 5.1.0, which fixes it. The AVX-512
+  backend is opt-in and this workspace never enables it.
+
 ## [2.0.0] - 2026-10-30
 
 ### All crates

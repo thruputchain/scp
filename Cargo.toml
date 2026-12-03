@@ -10,7 +10,7 @@ debug = "line-tables-only"
 overflow-checks = true
 
 [workspace.package]
-version = "2.0.0"
+version = "3.0.0"
 edition = "2024"
 rust-version = "1.96"
 authors = ["Thruput Team"]
@@ -28,8 +28,8 @@ categories = ["cryptography::cryptocurrencies"]
 # package version.
 [workspace.dependencies]
 shfix = { path = "shfix" }
-scp_util = { package = "thruput-scp-util", path = "scp_util", version = "=2.0.0" }
-scp_kernel = { package = "thruput-scp-kernel", path = "scp_kernel", version = "=2.0.0" }
+scp_util = { package = "thruput-scp-util", path = "scp_util", version = "=3.0.0" }
+scp_kernel = { package = "thruput-scp-kernel", path = "scp_kernel", version = "=3.0.0" }
 
 # The SCP protocol bindings and the key types they use, generated in
 # thruputchain/thruput-protocol-rs.

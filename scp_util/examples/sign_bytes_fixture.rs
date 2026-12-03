@@ -6,8 +6,8 @@
 //! ```
 //!
 //! The key is `generate_secret_key(seed)`, so the same seed always gives the
-//! same key, and the signature is what `sign_bytes` produces (Ed25519ph, the
-//! message pre-hashed with SHA-512).
+//! same key, and the signature is what `sign_bytes` produces (plain Ed25519,
+//! RFC 8032).
 
 use scp_util::{derive_public_key, generate_secret_key, sign_bytes};
 

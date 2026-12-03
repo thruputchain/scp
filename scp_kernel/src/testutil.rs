@@ -218,7 +218,12 @@ impl Default for TestValues {
 
         let mut hasher = Sha256::new();
         hasher.update(format!("SEED_VALUE_DATA_{}", rand::random::<u64>()));
-        let base_seed = format!("{:x}", hasher.finalize_reset());
+        // sha2 0.11's output type has no LowerHex; same lowercase hex.
+        let base_seed: String = hasher
+            .finalize_reset()
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
 
         let mut values = Vec::new();
         for i in 0..4 {

@@ -9,17 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  scan:
+  audit:
     permissions:
       contents: read
-    uses: thruputchain/actions/.github/workflows/rust-dependency-policy.yml@484be875e4e630d26594110bcc0ab6bf42eeaba7
-    with:
-      checks: advisories
-
-  notify:
-    needs: scan
-    if: failure()
-    permissions:
-      contents: read
-      issues: write # files the advisory issue
-    uses: thruputchain/actions/.github/workflows/rust-advisory-issue.yml@484be875e4e630d26594110bcc0ab6bf42eeaba7
+      issues: write
+    uses: thruputchain/actions/.github/workflows/rust-audit.yml@155e850c364c44eb7363f238a4ac8e9292597446

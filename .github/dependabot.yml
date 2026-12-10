@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directories:
+      - /
+    schedule:
+      interval: weekly
+    # Keep in sync with /cooldown.toml and /.cargo/cooldown*.toml.
+    cooldown:
+      default-days: 8
+      exclude:
+        - "thruput-*" # first-party crates
+    open-pull-requests-limit: 3
+    groups:
+      rust-dependencies:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directories:
+      - /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 8
+      exclude:
+        - "thruputchain/*" # shared org actions
+    open-pull-requests-limit: 3
+    groups:
+      actions:
+        patterns: ["*"]

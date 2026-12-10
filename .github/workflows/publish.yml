@@ -99,7 +99,7 @@ jobs:
       # packages each listed crate into vendor/ before the next one resolves
       # against it.
       - name: Publish dry run
-        uses: thruputchain/actions/cargo-publish-dry-run@484be875e4e630d26594110bcc0ab6bf42eeaba7
+        uses: thruputchain/actions/cargo-publish-dry-run@155e850c364c44eb7363f238a4ac8e9292597446
         with:
           packages: ${{ env.PUBLISH_PACKAGES }}
           cargo-hack-feature-options: --feature-powerset
@@ -109,7 +109,7 @@ jobs:
       # version bump.
       - name: Check release
         id: check
-        uses: thruputchain/actions/crates-io-publish@484be875e4e630d26594110bcc0ab6bf42eeaba7
+        uses: thruputchain/actions/crates-io-publish@155e850c364c44eb7363f238a4ac8e9292597446
         with:
           mode: check
           packages: ${{ env.PUBLISH_PACKAGES }}
@@ -118,7 +118,7 @@ jobs:
       - name: Tag commit with version
         id: tag
         if: ${{ inputs.dry_run == false && steps.check.outputs.release == 'true' }}
-        uses: thruputchain/actions/cargo-release-tag@484be875e4e630d26594110bcc0ab6bf42eeaba7
+        uses: thruputchain/actions/cargo-release-tag@155e850c364c44eb7363f238a4ac8e9292597446
         with:
           packages: ${{ env.PUBLISH_PACKAGES }}
           github-token: ${{ github.token }}
@@ -128,7 +128,7 @@ jobs:
       # verify build.
       - name: Publish
         if: ${{ inputs.dry_run == false && steps.check.outputs.release == 'true' }}
-        uses: thruputchain/actions/crates-io-publish@484be875e4e630d26594110bcc0ab6bf42eeaba7
+        uses: thruputchain/actions/crates-io-publish@155e850c364c44eb7363f238a4ac8e9292597446
         with:
           mode: publish
           packages: ${{ env.PUBLISH_PACKAGES }}

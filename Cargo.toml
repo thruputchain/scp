@@ -33,10 +33,10 @@ scp_kernel = { package = "thruput-scp-kernel", path = "scp_kernel", version = "=
 
 # The SCP protocol bindings and the key types they use, generated in
 # thruputchain/thruput-protocol-rs.
-thruput-scp = { version = "0.63.0", features = ["serde"] }
-thruput-xdr = { version = "0.63.0", features = ["std", "xdrs", "serde"] }
+thruput-scp = { version = "0.75.0", features = ["serde"] }
+thruput-xdr = { version = "0.75.0", features = ["std", "xdrs", "serde"] }
 # The xdrs dependency keys keep the library names; the RPC crates' library
 # names are their package names.
 xdrs = { package = "thruput-xdrs", version = "0.17.1", features = ["alloc"] }
 xdr-common = { package = "thruput-xdr-common", version = "0.17.1", features = ["alloc"] }
-thruput-rpc-driver = { version = "0.17.1" }
+thruput-rpc-driver = { version = "0.19.0" }

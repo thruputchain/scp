@@ -19,12 +19,12 @@ jobs:
     permissions:
       contents: read
     # (No registry credentials here: every dependency comes from crates.io.)
-    uses: thruputchain/actions/.github/workflows/rust-dependency-policy.yml@484be875e4e630d26594110bcc0ab6bf42eeaba7
+    uses: thruputchain/actions/.github/workflows/rust-dependency-policy.yml@155e850c364c44eb7363f238a4ac8e9292597446
 
   workflow-lint:
     permissions:
       contents: read
-    uses: thruputchain/actions/.github/workflows/workflow-lint.yml@484be875e4e630d26594110bcc0ab6bf42eeaba7
+    uses: thruputchain/actions/.github/workflows/workflow-lint.yml@155e850c364c44eb7363f238a4ac8e9292597446
 
   build:
     needs: dependency-policy # inspect dependencies before anything builds them

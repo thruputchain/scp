@@ -13,4 +13,4 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: thruputchain/actions/.github/workflows/rust-audit.yml@155e850c364c44eb7363f238a4ac8e9292597446
+    uses: thruputchain/actions/.github/workflows/rust-audit.yml@334358a82e2460e601b6e2734b7f42dc55dbe482

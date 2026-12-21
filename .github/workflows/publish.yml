@@ -64,7 +64,7 @@ jobs:
       # No persisted credentials: the tag action pushes with github.token
       # itself. Full history brings every tag, which the check reads.
       - name: Checkout
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -99,7 +99,7 @@ jobs:
       # packages each listed crate into vendor/ before the next one resolves
       # against it.
       - name: Publish dry run
-        uses: thruputchain/actions/cargo-publish-dry-run@334358a82e2460e601b6e2734b7f42dc55dbe482
+        uses: thruputchain/actions/cargo-publish-dry-run@03853c0d1d77375688e5a243392545c8e3f2a6a4
         with:
           packages: ${{ env.PUBLISH_PACKAGES }}
           cargo-hack-feature-options: --feature-powerset
@@ -109,7 +109,7 @@ jobs:
       # version bump.
       - name: Check release
         id: check
-        uses: thruputchain/actions/crates-io-publish@334358a82e2460e601b6e2734b7f42dc55dbe482
+        uses: thruputchain/actions/crates-io-publish@03853c0d1d77375688e5a243392545c8e3f2a6a4
         with:
           mode: check
           packages: ${{ env.PUBLISH_PACKAGES }}
@@ -118,7 +118,7 @@ jobs:
       - name: Tag commit with version
         id: tag
         if: ${{ inputs.dry_run == false && steps.check.outputs.release == 'true' }}
-        uses: thruputchain/actions/cargo-release-tag@334358a82e2460e601b6e2734b7f42dc55dbe482
+        uses: thruputchain/actions/cargo-release-tag@03853c0d1d77375688e5a243392545c8e3f2a6a4
         with:
           packages: ${{ env.PUBLISH_PACKAGES }}
           github-token: ${{ github.token }}
@@ -128,7 +128,7 @@ jobs:
       # verify build.
       - name: Publish
         if: ${{ inputs.dry_run == false && steps.check.outputs.release == 'true' }}
-        uses: thruputchain/actions/crates-io-publish@334358a82e2460e601b6e2734b7f42dc55dbe482
+        uses: thruputchain/actions/crates-io-publish@03853c0d1d77375688e5a243392545c8e3f2a6a4
         with:
           mode: publish
           packages: ${{ env.PUBLISH_PACKAGES }}
